@@ -13,21 +13,21 @@ Esta página es solo de descargas. El código fuente no está aquí: es privado.
 
 | Archivo | Qué es |
 |---|---|
-| `hyperpoc 0.4.6.exe` | El instalador. Sirve para **instalar, reparar y desinstalar**. Es lo único que hay que ejecutar. |
-| `hyperpoc 0.4.6 - Manual.pdf` | El manual completo, 73 páginas con capturas. |
-| `hyperpoc 0.4.6.zip` | Los dos anteriores juntos, más un README con las instrucciones. |
+| `hyperpoc 0.4.7.exe` | El instalador. Sirve para **instalar, reparar y desinstalar**. Es lo único que hay que ejecutar. |
+| `hyperpoc 0.4.7 - Manual.pdf` | El manual completo, 73 páginas con capturas. |
+| `hyperpoc 0.4.7.zip` | Los dos anteriores juntos, más un README con las instrucciones. |
 
 **SHA256 del instalador**
 
 ```
-CC587F0CCD785CB39793EDAC08FD3C935A242AAD87A71D4BD0FCC0DFDC61CB0E
+A31035AD4E958F81F169D88F0355D88B24DD92F3E6AF0733A6FADAE3A905860F
 ```
 
 Compruébalo antes de ejecutarlo, en una ventana de comandos y en la carpeta donde lo hayas
 dejado:
 
 ```
-certutil -hashfile "hyperpoc 0.4.6.exe" SHA256
+certutil -hashfile "hyperpoc 0.4.7.exe" SHA256
 ```
 
 Tiene que dar exactamente ese número. Si no coincide, el archivo no es el que salió de aquí:
@@ -51,7 +51,7 @@ bórralo y vuelve a descargarlo.
 ## Instalar
 
 1. **Cierra NinjaTrader.**
-2. Doble clic en `hyperpoc 0.4.6.exe`. Windows mostrará una pantalla azul porque el archivo no
+2. Doble clic en `hyperpoc 0.4.7.exe`. Windows mostrará una pantalla azul porque el archivo no
    está firmado con un certificado comercial: *Más información* → *Ejecutar de todas formas*.
    Pedirá permisos de administrador **una vez**.
 3. Abre NinjaTrader. Cuando pregunte si autoriza los complementos, responde **Sí**.
@@ -78,44 +78,30 @@ Todo lo demás —campo por campo, ventana por ventana— está en el manual.
 - Las API wallets de Hyperliquid **caducan**. El programa te dice cuánto les queda cada vez que
   conectas.
 
-## Novedades de la 0.4.6
+## Novedades de la 0.4.7
 
 ```
-0.4.6 Beta  (17/11/2026)
-  COMPATIBLE CON NINJATRADER 8.1.9.0, Y UN FALLO DE HORARIOS QUE SALIO AL PROBARLO.
+0.4.7 Beta  (01/12/2026)
+  PROBADA CON NINJATRADER 8.1.9.1, Y TU CLAVE YA NO SE PIERDE CUANDO ACTUALIZAS NINJATRADER.
 
-  TUS GRAFICOS DE CRIPTO VUELVEN A SER DE 24 HORAS. En una instalacion nueva, los 704
-  mercados se daban de alta con HORARIO DE BOLSA ESTADOUNIDENSE --de lunes a viernes, con su
-  cierre por la tarde-- en vez de con el horario continuo que les toca. En la pantalla eso se
-  ve como graficos que no pintan el fin de semana, cortes de sesion donde no deberia haberlos,
-  y NinjaTrader tratando como cerrado un mercado que esta abierto.
+  ACTUALIZAR NINJATRADER YA NO TE OBLIGA A VOLVER A METER LA CLAVE. Las versiones 8.1.9.0 y
+  8.1.9.1 de NinjaTrader se instalan RECREANDO entera su carpeta de documentos, y hyperpoc vive
+  dentro: con la carpeta se iba tu configuracion, y con ella tu cuenta y tu clave de API. Habia
+  que buscar la clave y volver a meterla, y si no la tenias a mano, crear una API wallet nueva.
 
-  La causa: el horario 24/7 se copiaba de un instrumento de fabrica de NinjaTrader llamado
-  BTCUSD, buscandolo por el nombre. NinjaTrader 8.1.9.0 reparte DOS instrumentos con ese
-  nombre --uno de cripto y uno de CFD-- y se cogia el que salia primero, que ahora es el de
-  CFD. Ahora no se busca por nombre: se busca un instrumento que REALMENTE tenga el horario
-  de cripto, y si hay que cambiar de plantilla queda dicho en el registro.
+  Ahora hyperpoc guarda una copia de tu configuracion FUERA de la carpeta de NinjaTrader, en tu
+  carpeta de usuario de Windows. Despues de actualizar NinjaTrader solo tienes que volver a
+  ejecutar el instalador de hyperpoc -- eso no tiene arreglo, NinjaTrader solo carga
+  complementos de su propia carpeta -- y el instalador te devuelve la cuenta y la clave tal como
+  estaban.
 
-  Si ya tenias hyperpoc funcionando, esto no te afectaba: el programa re-sincroniza los
-  horarios cada vez que conecta, asi que los tuyos ya estaban bien. Afectaba a quien instala
-  por primera vez, hasta la primera conexion.
+  La copia va cifrada igual que el original, y solo la puede leer tu usuario de Windows. Se hace
+  sola la primera vez que esta version conecta con tu clave. Si desinstalas hyperpoc y pides que
+  se borre tu configuracion, se borra tambien la copia.
 
-  AHORA SE COMPRUEBA QUE NINJATRADER NO NOS HA CAMBIADO NADA. Buena parte de hyperpoc tiene
-  que meter la mano en sitios de NinjaTrader que su propio manual no documenta --el cuadro de
-  la cantidad, el selector de cuenta del grafico, las plantillas--. Si una version nueva les
-  cambia el nombre, el programa no da ningun error: simplemente deja de poner la cantidad por
-  defecto, o de leer la cuenta del grafico, sin decir nada. Se ha anadido una comprobacion que
-  pregunta por cada una de esas piezas antes de dar una version por buena. En 8.1.9.0 estan
-  todas.
-
-  SI REINSTALAS NINJATRADER, HAY QUE REINSTALAR HYPERPOC. Una instalacion LIMPIA de
-  NinjaTrader --no una actualizacion normal-- rehace su carpeta de documentos y se lleva por
-  delante los tres componentes de hyperpoc, el motor y la configuracion, INCLUIDA TU CLAVE DE
-  API. Hay que volver a instalar hyperpoc y volver a meter la clave en
-  HyperPoc > Conexion > Configurar.
-
-  Tu LICENCIA no se pierde: vive en el registro de Windows y una reinstalacion de NinjaTrader
-  no la toca. No se te reinicia el periodo de prueba ni pierdes la activacion.
+  COMPROBADA CONTRA NINJATRADER 8.1.9.1. Todas las piezas de NinjaTrader de las que depende
+  hyperpoc --incluidas las que no estan documentadas y que una version nueva podria cambiar sin
+  avisar-- siguen en su sitio. Los 717 mercados se dan de alta con su horario de 24 horas.
 ```
 
 ---
